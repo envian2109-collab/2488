@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIVE ROBUX</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#000;
+min-height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+/* MONEY RAIN */
+
+.money{
+position:fixed;
+top:-100px;
+font-size:24px;
+pointer-events:none;
+opacity:.8;
+z-index:2;
+animation-name:moneyFall;
+animation-timing-function:linear;
+animation-iteration-count:infinite;
+}
+
+@keyframes moneyFall{
+
+0%{
+transform:
+translateY(-100px)
+rotate(0deg);
+}
+
+100%{
+transform:
+translateY(120vh)
+rotate(360deg);
+}
+
+}
+
+/* DIAMONDS */
+
+.diamond{
+position:fixed;
+font-size:30px;
+color:rgba(255,215,0,.25);
+pointer-events:none;
+z-index:1;
+animation:float 6s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+
+from{
+transform:
+translateY(-8px)
+rotate(-8deg);
+}
+
+to{
+transform:
+translateY(8px)
+rotate(8deg);
+}
+
+}
+
+/* BACKGROUND CODE */
+
+.codeRain{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+font-family:monospace;
+font-size:12px;
+line-height:18px;
+color:rgba(255,215,0,.08);
+white-space:pre;
+pointer-events:none;
+z-index:0;
+}
+
+/* MAIN BOX */
+
+.container{
+
+width:340px;
+
+padding:25px;
+
+border-radius:25px;
+
+background:
+rgba(5,5,5,.97);
+
+border:
+1px solid rgba(255,215,0,.15);
+
+box-shadow:
+0 0 30px rgba(255,215,0,.08);
+
+backdrop-filter:blur(10px);
+
+position:relative;
+z-index:10;
+}
+
+h1{
+
+font-size:42px;
+
+font-weight:500;
+
+letter-spacing:2px;
+
+text-align:center;
+
+background:
+linear-gradient(
+90deg,
+#fff,
+#ffd700,
+#fff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+
+text-align:center;
+
+font-size:13px;
+
+color:#888;
+
+margin-top:10px;
+
+margin-bottom:25px;
+
+letter-spacing:1px;
+}
+
+label{
+
+display:block;
+
+font-size:14px;
+
+margin-bottom:8px;
+
+color:#ddd;
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+border-radius:14px;
+
+border:
+1px solid rgba(255,215,0,.15);
+
+background:#080808;
+
+color:white;
+
+font-size:15px;
+
+margin-bottom:16px;
+}
+
+input:focus{
+
+outline:none;
+
+border-color:#ffd700;
+
+box-shadow:
+0 0 15px rgba(255,215,0,.12);
+}
+
+.usernameDisplay{
+
+text-align:center;
+
+font-size:18px;
+
+font-weight:600;
+
+color:#ffd700;
+
+margin-bottom:18px;
+}
+
+button{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+border-radius:14px;
+
+font-size:17px;
+
+font-weight:700;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+90deg,
+#b8860b,
+#ffd700,
+#b8860b
+);
+
+color:black;
+}
+
+button:hover{
+
+transform:scale(1.02);
+}
+
+/* POPUP */
+
+.popup{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:
+rgba(0,0,0,.85);
+
+backdrop-filter:blur(6px);
+
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+}
+
+.popup-box{
+
+width:280px;
+
+padding:22px;
+
+background:#080808;
+
+border-radius:20px;
+
+border:
+1px solid rgba(255,215,0,.18);
+
+text-align:center;
+
+box-shadow:
+0 0 25px rgba(255,215,0,.1);
+}
+
+.popup-title{
+
+font-size:22px;
+
+font-weight:600;
+
+color:#ffd700;
+
+margin-bottom:10px;
+}
+
+.popup-text{
+
+font-size:15px;
+
+color:#ccc;
+
+margin-bottom:16px;
+}
+
+.close-btn{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:15px;
+
+font-weight:700;
+
+background:
+linear-gradient(
+90deg,
+#b8860b,
+#ffd700
+);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MONEY RAIN -->
+
+<div class="money" style="left:2%;animation-duration:12s;">💵</div>
+<div class="money" style="left:9%;animation-duration:18s;">💵</div>
+<div class="money" style="left:16%;animation-duration:14s;">💵</div>
+<div class="money" style="left:23%;animation-duration:20s;">💵</div>
+<div class="money" style="left:31%;animation-duration:16s;">💵</div>
+<div class="money" style="left:42%;animation-duration:13s;">💵</div>
+<div class="money" style="left:55%;animation-duration:19s;">💵</div>
+<div class="money" style="left:63%;animation-duration:15s;">💵</div>
+<div class="money" style="left:72%;animation-duration:17s;">💵</div>
+<div class="money" style="left:82%;animation-duration:12s;">💵</div>
+<div class="money" style="left:90%;animation-duration:21s;">💵</div>
+<div class="money" style="left:96%;animation-duration:14s;">💵</div>
+
+<!-- DIAMONDS -->
+
+<div class="diamond" style="top:12%;left:8%">💎</div>
+<div class="diamond" style="top:20%;left:84%">💎</div>
+<div class="diamond" style="top:76%;left:14%">💎</div>
+<div class="diamond" style="top:88%;left:74%">💎</div>
+<div class="diamond" style="top:40%;left:92%">💎</div>
+<div class="diamond" style="top:18%;left:55%">💎</div>
+<div class="diamond" style="top:65%;left:60%">💎</div>
+<div class="diamond" style="top:50%;left:5%">💎</div>
+
+<!-- BACKGROUND CODE -->
+
+<div class="codeRain">
+ROBUX SYSTEM ACTIVE
+101001001001010101
+PREMIUM REQUEST ONLINE
+010101010101010101
+SERVER STATUS ACTIVE
+101001010101010101
+GIVE ROBUX REQUEST
+010101010100101010
+PREMIUM ENGINE READY
+101001010101001001
+PROCESSING REQUEST...
+010101001010101001
+ACTIVE ACTIVE ACTIVE
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<h1>GIVE ROBUX</h1>
+
+<div class="subtitle">
+SECURE PREMIUM REQUEST SYSTEM
+</div>
+
+<label>Username</label>
+
+<input
+type="text"
+id="username"
+placeholder="Enter Username">
+
+<div
+class="usernameDisplay"
+id="displayUser">
+@Username
+</div>
+
+<label>Robux Amount</label>
+
+<input
+type="number"
+id="robux"
+placeholder="Enter Robux Amount">
+
+<button onclick="submitRequest()">
+DONE
+</button>
+
+</div>
+
+<!-- POPUP -->
+
+<div id="popup" class="popup">
+
+<div class="popup-box">
+
+<div class="popup-title">
+✅ Done Robux
+</div>
+
+<div class="popup-text">
+Waiting 6-12 hour
+</div>
+
+<button
+class="close-btn"
+onclick="closePopup()">
+OK
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const usernameInput =
+document.getElementById("username");
+
+const displayUser =
+document.getElementById("displayUser");
+
+usernameInput.addEventListener(
+"input",
+()=>{
+displayUser.innerText =
+usernameInput.value.trim()
+? "@"+usernameInput.value.trim()
+: "@Username";
+}
+);
+
+function submitRequest(){
+
+const username =
+document.getElementById("username")
+.value.trim();
+
+const robux =
+document.getElementById("robux")
+.value.trim();
+
+if(!username){
+alert("Enter Username");
+return;
+}
+
+if(!robux){
+alert("Enter Robux Amount");
+return;
+}
+
+document.getElementById("popup")
+.style.display="flex";
+
+}
+
+function closePopup(){
+
+document.getElementById("popup")
+.style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
